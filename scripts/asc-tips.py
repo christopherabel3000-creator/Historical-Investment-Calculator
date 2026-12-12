@@ -43,6 +43,8 @@ if not tips:
     print("No tips in App Store Connect; nothing to do.")
     sys.exit(0)
 if sys.argv[1:2] == ["status"]:
+    for v in call("GET", f"/v1/apps/{app_id}/appStoreVersions", params={"filter[platform]": "IOS", "limit": 5})["data"]:
+        print("Version " + v["attributes"]["versionString"] + ": " + str(v["attributes"].get("appStoreState")))
     for t in tips:
         state = call("GET", "/v2/inAppPurchases/" + t["id"])["data"]["attributes"]["state"]
         print(t["attributes"]["productId"] + ": " + state)
